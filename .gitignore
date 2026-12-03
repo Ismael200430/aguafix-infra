@@ -9,3 +9,11 @@ terraform.tfvars
 crash.log
 override.tf
 override.tf.json
+
+# Archivos sensibles adicionales
+.env
+.env.*
+!.env.example
+*.tfplan
+tfplan
+*.tfvars.json
