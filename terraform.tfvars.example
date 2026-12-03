@@ -1,0 +1,24 @@
+# Copia este archivo a terraform.tfvars y llena los valores REALES.
+# terraform.tfvars esta en .gitignore: nunca se sube al repositorio.
+
+aws_region   = "us-east-2"
+project_name = "aguafix"
+bucket_name  = "aguafix-equipo1-fotos" # debe ser unico en todo AWS
+
+# Docker Hub
+docker_user  = "tu_usuario_docker_hub"
+docker_image = "aguafix"
+
+# Base de datos (min. 8 caracteres; solo letras, numeros, _ . -)
+db_password = "cambia_esta_clave"
+
+# Correo (contraseña de aplicacion de Gmail)
+mail_user              = "tu_correo@gmail.com"
+mail_password          = "xxxxxxxxxxxxxxxx"
+mail_from              = "AguaFix <tu_correo@gmail.com>"
+maintenance_crew_email = "cuadrilla@ejemplo.com"
+
+# No-IP (DDNS Key de noip.com y el hostname que creaste ahi)
+noip_username = "usuario_ddns_key"
+noip_password = "password_ddns_key"
+noip_hostname = "aguafix-equipo1.ddns.net"
