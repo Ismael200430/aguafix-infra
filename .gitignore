@@ -1,0 +1,11 @@
+# NUNCA subir esto
+terraform.tfvars
+*.auto.tfvars
+*.tfstate
+*.tfstate.*
+*.pem
+*.key
+.terraform/
+crash.log
+override.tf
+override.tf.json
