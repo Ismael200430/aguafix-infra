@@ -1,0 +1,29 @@
+#!/bin/bash
+# Se ejecuta UNA vez, en el primer arranque de la instancia (como root).
+# No se usa `set -x` para no escribir contraseñas en /var/log/cloud-init-output.log
+set -eu
+export DEBIAN_FRONTEND=noninteractive
+
+# 1) Docker + plugin de compose
+apt-get update -y
+curl -fsSL https://get.docker.com | sh
+systemctl enable --now docker
+usermod -aG docker ubuntu
+
+# 2) Archivos de la aplicacion
+mkdir -p /opt/aguafix
+echo "${env_b64}" | base64 -d > /opt/aguafix/.env
+echo "${compose_b64}" | base64 -d > /opt/aguafix/compose.yaml
+chmod 600 /opt/aguafix/.env
+chown -R ubuntu:ubuntu /opt/aguafix
+
+# 3) Dominio de No-IP apuntando a la IP fija del servidor
+NOIP_AUTH="$(echo '${noip_auth_b64}' | base64 -d)"
+curl -fsS -A "AguaFix Terraform/1.0 ${contact_email}" -u "$NOIP_AUTH" \
+  "https://dynupdate.no-ip.com/nic/update?hostname=${noip_hostname}&myip=${public_ip}" \
+  >> /var/log/noip-update.log 2>&1 || echo "Fallo la actualizacion de No-IP" >> /var/log/noip-update.log
+
+# 4) Levantar API + PostgreSQL con la imagen de Docker Hub
+cd /opt/aguafix
+docker compose pull || echo "Aun no existe la imagen en Docker Hub; el despliegue de Actions la levantara"
+docker compose up -d || true
